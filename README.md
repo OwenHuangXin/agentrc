@@ -158,3 +158,35 @@ curl -X POST -H 'Content-Type: application/json' \
 本仓库资源仅供学习参考，请合理合规使用。
 使用中有疑问，可在 Issue 留言交流。
 感谢支持，欢迎 Star ⭐
+
+
+## Event-Driven Architecture
+
+agentrc publishes domain events — consumers react without coupling.
+
+### Built-in Topics
+| Topic | Producer | Consumers |
+|-------|----------|-----------|
+| `item.created` | Item service | Search indexer, Notifications |
+| `item.updated` | Item service | Search indexer |
+| `order.paid` | Payment service | Fulfillment, Analytics, Email |
+
+### Publish
+```java
+events.publish(ItemCreatedEvent.builder()
+    .itemId(item.getId())
+    .tenantId(tenantId)
+    .timestamp(Instant.now())
+    .build());
+```
+
+### Consume
+```java
+@KafkaListener(topics = "item.created", groupId = "search-indexer")
+public void onItemCreated(ItemCreatedEvent event) {
+    searchIndex.index(event.getItemId());
+}
+```
+
+### Delivery Guarantee
+Exactly-once via Kafka transactions + idempotent consumers.
