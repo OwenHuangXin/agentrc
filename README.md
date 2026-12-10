@@ -134,3 +134,21 @@ The `.instructions.md` format is shared by both tools — no conversion needed w
 ## Trademarks
 
 This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow [Microsoft's Trademark & Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general). Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship. Any use of third-party trademarks or logos are subject to those third-party's policies.
+
+
+## API Reference
+
+Full API documentation is available at:
+
+- **Production**: https://agentrc.example.com/api/docs
+- **Local dev**: `http://localhost:8080/v3/api-docs`
+
+### Quick Examples
+```bash
+# Get items
+curl -H 'Authorization: Bearer $TOKEN' https://agentrc.example.com/api/v1/items
+
+# Create item
+curl -X POST -H 'Content-Type: application/json' \
+  -d '{"name":"test"}' https://agentrc.example.com/api/v1/items
+```
