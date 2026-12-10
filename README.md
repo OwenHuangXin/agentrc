@@ -152,3 +152,9 @@ curl -H 'Authorization: Bearer $TOKEN' https://agentrc.example.com/api/v1/items
 curl -X POST -H 'Content-Type: application/json' \
   -d '{"name":"test"}' https://agentrc.example.com/api/v1/items
 ```
+
+
+## 📌 使用说明
+本仓库资源仅供学习参考，请合理合规使用。
+使用中有疑问，可在 Issue 留言交流。
+感谢支持，欢迎 Star ⭐
